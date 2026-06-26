@@ -1,313 +1,244 @@
 <!doctype html>
-<html lang="fr" class="no-js">
+<html lang="fr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Grégory Sauteret – Recruteur Tech Global</title>
-<meta name="description" content="Recruteur tech global — Chercher. Contacter. Recruter. Curieux, investi, adaptable. Projet : rejoindre en CDI une entreprise ambitieuse et exigeante." />
+<meta name="description" content="Recruteur tech global – sourcing international, process d'entretien, secteurs défense, cybersécurité, spatial, industrie 4.0." />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
 
 <style>
   :root{
     --bg:#f9fafb; --text:#0f172a; --muted:#475569;
-    --brand:#1e3a8a; --brand-ink:#0f1c4d; --accent:#fbbf24;
-    --glass: rgba(255,255,255,.08);
-    --panel-w: 260px; /* plus étroit desktop */
+    --brand:#1e3a8a; --accent:#fbbf24;
   }
   @media (prefers-color-scheme:dark){
-    :root{--bg:#0b0c10;--text:#e8eaed;--muted:#a6adbb;--brand:#1e40af;--brand-ink:#0b153a;--accent:#facc15; --glass: rgba(0,0,0,.25);}
-  }
-  @media (max-width:600px){
-    :root{ --panel-w: 64vw; } /* plus étroit mobile */
+    :root{--bg:#0b0c10;--text:#e8eaed;--muted:#a6adbb;--brand:#1e40af;--accent:#facc15;}
   }
 
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
 
-  /* ===== En-tête (dégradé) + bouton menu ===== */
-  .top{
-    position:sticky; top:0; z-index:1000;
-    background:linear-gradient(0deg,var(--brand),var(--brand-ink));
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;height:56px;background:var(--brand);
+    display:flex;align-items:center;justify-content:flex-end;gap:20px;padding:0 24px;box-shadow:0 2px 6px rgba(0,0,0,.1)
+  }
+  nav a{
+    color:#fff;text-decoration:none;font-weight:600;position:relative;overflow:hidden;
+    padding:0 2px;transition:color .3s;
+  }
+  nav a::before{
+    content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+    background:linear-gradient(120deg,transparent,rgba(251,191,36,.85),transparent);
+    transition:all .6s ease;
+  }
+  nav a:hover{color:var(--accent)}
+  nav a:hover::before{left:100%}
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--accent);
+    transition:width .3s;
+  }
+  nav a:hover::after{width:100%}
+  nav a[aria-current="page"]{color:var(--accent)}
+  nav a[aria-current="page"]::after{width:100%}
+
+  /* HEADER */
+  header{
+    margin-top:56px;
+    background:var(--brand);
     color:#fff;
-    box-shadow:0 2px 6px rgba(0,0,0,.15);
+    padding:30px 20px 20px;
+    text-align:center;
   }
-  header{padding:22px 16px 26px; text-align:center;}
-  header h1{font-size:clamp(24px,6vw,34px);font-weight:700}
-  header p{margin-top:6px;font-size:clamp(14px,3.6vw,17px);opacity:.95}
+  header h1{margin:0;font-size:clamp(26px,4.6vw,36px);}
+  header p{margin:4px 0 0;opacity:.95;}
 
-  .hamburger{
-    position:absolute; top:10px; right:10px; z-index:1100;
-    width:42px; height:42px; border-radius:50%;
-    display:grid; place-items:center; cursor:pointer; border:none;
-    background:var(--glass); color:#fff; backdrop-filter:saturate(130%) blur(6px);
-    box-shadow:0 6px 14px rgba(0,0,0,.18);
-    transition:transform .12s ease, background .2s;
-  }
-  @media (max-width:480px){
-    .hamburger{ width:36px; height:36px; }
-  }
-  .hamburger:hover{ transform:scale(1.06); }
-  .hamburger:active{ transform:scale(.96); }
-  .hamburger .bars,
-  .hamburger .bars::before,
-  .hamburger .bars::after{
-    content:""; display:block; width:18px; height:2px; background:#fff; border-radius:2px; position:relative;
-  }
-  .hamburger .bars::before{ position:absolute; top:-6px; left:0; }
-  .hamburger .bars::after{ position:absolute; top:6px; left:0; }
+  main{max-width:980px;margin:0 auto;padding:10px 20px 0;}
 
-  /* ===== Panneau menu ===== */
-  .nav-panel{
-    position:fixed; inset:0 0 0 auto; width:var(--panel-w); max-width:340px; z-index:1090;
-    background:linear-gradient(0deg,var(--brand-ink),var(--brand));
-    color:#fff; transform:translateX(100%); transition:transform .22s ease;
-    box-shadow:-10px 0 24px rgba(0,0,0,.25);
-    display:flex; flex-direction:column; padding:16px 14px;
-    touch-action:pan-y;
+  /* CARROUSEL */
+  .wrap{
+    position:relative;
+    min-height:38vh; /* bien plus compact */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    margin-top:0;
   }
-  .nav-panel.open{ transform:translateX(0); }
-  .nav-panel h3{margin:2px 0 10px; font-size:18px; opacity:.9;}
-  .nav-links{display:flex; flex-direction:column; gap:8px; margin-top:6px;}
-  .nav-links a{
-    color:#fff; text-decoration:none; font-weight:600; padding:10px 12px; border-radius:10px;
-    background:transparent; transition:background .2s ease, color .2s ease;
-  }
-  .nav-links a:hover{ background:rgba(255,255,255,.1); color:var(--accent); }
-  .nav-mask{
-    position:fixed; inset:0; background:rgba(0,0,0,.35); backdrop-filter:blur(1px);
-    z-index:1080; opacity:0; pointer-events:none; transition:opacity .2s ease;
-  }
-  .nav-mask.show{ opacity:1; pointer-events:auto; }
-
-  /* ===== Contenu ===== */
-  main{max-width:980px; margin:0 auto; padding:18px 16px 24px;}
-  /* marges pour éviter recouvrement par header et CTA */
-  .content-pad{ padding-bottom: max(16px, 7vh); }
-
-  .carousel{
-    position:relative; 
-    min-height:44vh; /* un peu plus compact pour laisser de la place au scroll */
-    border-radius:14px; overflow:hidden;
-    display:flex; align-items:center; justify-content:center;
-  }
-  @media (max-width:480px){
-    .carousel{ min-height:42vh; }
-  }
-
   .slide{
-    position:absolute; inset:0; padding:0 22px;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
-    opacity:0; transition:opacity .35s ease;
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    transition:opacity .6s ease;
+    padding:0 24px;
   }
-  .slide.show{ opacity:1; }
-  .no-js .slide{ position:static; opacity:1; padding:12px 0; }
-
-  .slide h2{ color:var(--brand); font-size:clamp(20px,4.8vw,28px); margin-bottom:6px; }
-  .slide p{ max-width:760px; font-size:clamp(15px,4vw,18px); margin:6px 0; }
-
-  /* Indicateurs (points) — plus gros & plus hauts */
-  .dots{ position:absolute; left:0; right:0; bottom:22px; display:flex; gap:10px; justify-content:center; }
-  .dot{ width:12px; height:12px; border-radius:999px; background:#e5e7eb; opacity:.95; transition:transform .2s ease, background .2s ease; }
-  .dot.active{ background:var(--accent); transform:scale(1.15) }
-  @media (max-width:480px){
-    .dots{ bottom:20px; gap:8px; }
-    .dot{ width:10px; height:10px; }
+  .slide.show{opacity:1}
+  .slide h2{
+    margin:0;
+    color:var(--brand);
+    font-size:clamp(22px,3.4vw,30px);
   }
-  @media (prefers-color-scheme:dark){ .dot{ background:rgba(255,255,255,.28); } }
+  .slide p{
+    margin:4px 0 4px;
+    max-width:750px;
+  }
 
-  /* ===== CTA ===== */
-  .cta{ max-width:980px; margin:0 auto 22px; padding:0 16px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  /* BARRE DE PROGRESSION */
+  .progress{
+    width:55%;
+    max-width:450px;
+    height:4px;
+    background:#e5e7eb;
+    border-radius:999px;
+    overflow:hidden;
+    margin-top:4px;
+  }
+  @media (prefers-color-scheme:dark){
+    .progress{background:rgba(255,255,255,.18);}
+  }
+  .bar{height:100%;width:0;background:var(--accent);}
+
+  /* ASTUCE */
+  .hint{
+    color:var(--muted);
+    text-align:center;
+    margin:6px 0 0;
+    font-size:14px;
+  }
+
+  /* BOUTONS */
+  .cta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    margin:12px 0 0; /* rapproché du texte */
+  }
   .btn{
     display:inline-flex; align-items:center; justify-content:center;
-    min-width:180px; padding:14px 18px; border-radius:12px;
-    background:var(--brand); color:#fff; text-decoration:none; font-weight:700;
-    transition:transform .15s ease, box-shadow .2s ease, color .2s ease;
-    box-shadow:0 6px 14px rgba(0,0,0,.08);
+    padding:13px 18px;
+    border-radius:14px;
+    font-weight:700;
+    text-decoration:none;
+    cursor:pointer;
+    border:1px solid transparent;
+    background:var(--brand);
+    color:#fff;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+    transition: transform .14s ease, color .18s ease, box-shadow .18s ease;
   }
-  .btn:hover{ transform:scale(1.1); box-shadow:0 10px 22px rgba(0,0,0,.14); color:var(--accent); }
-  .btn:active{ transform:scale(.97); }
-  .btn.pulse{ animation:pulse .18s ease-out; }
-  @keyframes pulse{ 0%{transform:scale(1)} 70%{transform:scale(1.07)} 100%{transform:scale(1)} }
-
-  footer{ text-align:center; color:var(--muted); padding:10px 0 22px; font-size:14px; }
-
-  /* Mobile : CTA + texte plus compacts */
-  @media (max-width:480px){
-    .btn{ min-width:140px; padding:12px 14px; font-size:14px; border-radius:10px; }
-    .slide p{ font-size:15px; }
+  .btn:hover{
+    transform:scale(1.1);
+    color:var(--accent);
+    box-shadow:0 12px 26px rgba(0,0,0,.14);
   }
+  .btn:active{
+    transform:scale(0.985);
+    box-shadow:0 6px 16px rgba(0,0,0,.12);
+  }
+
+  footer{text-align:center;color:var(--muted);padding:24px 0;}
 </style>
 </head>
-<body>
-<div class="top">
-  <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu"><span class="bars"></span></button>
-  <header>
-    <h1>Grégory Sauteret</h1>
-    <p>Senior Talent Acquisition Specialist</p>
-  </header>
-</div>
 
-<!-- Panneau & masque -->
-<aside class="nav-panel" id="navPanel" aria-hidden="true">
-  <h3>Navigation</h3>
-  <nav class="nav-links" aria-label="Navigation principale">
+<body>
+  <nav>
     <a href="index.html" aria-current="page">Accueil</a>
-    <a href="cvinteractif.html">CV interactif</a>
+    <a href="talentbusterz.html">TalentBusterZ: CV augmenté</a>
     <a href="references.html">Références</a>
     <a href="contact.html">Contact</a>
+    <a href="https://www.linkedin.com/in/gsauteret/" target="_blank" rel="noopener">LinkedIn</a>
   </nav>
-  <!-- plus de bouton "Fermer" ni d'astuce -->
-</aside>
-<div class="nav-mask" id="navMask" aria-hidden="true"></div>
 
-<main>
-  <section class="carousel content-pad" id="carousel" aria-roledescription="carousel" aria-label="Parcours, Vision, Devise, Projet (navigation swipe, clavier et points)">
-    <!-- Slides -->
-    <article class="slide show" data-i="0">
-      <h2>Mon parcours</h2>
-      <p>Curieux et investi, j’ai exploré le recrutement dans toute sa diversité : du pré-recrutement d’alternants à la chasse de profils experts IT à l’international. J’ai appris à attirer, convaincre et fidéliser les talents, au-delà des seules compétences techniques.</p>
-    </article>
+  <header>
+    <h1>Grégory Sauteret</h1>
+    <p>Consultant recrutement IT & accompagnement de talents</p>
+  </header>
 
-    <article class="slide" data-i="1">
-      <h2>Ma vision</h2>
-      <p>Recruter est un engagement humain et stratégique. Comprendre les métiers, les équipes et les enjeux business permet de créer des rencontres qui font sens. Mon approche : écoute, exigence, transparence — et des échanges structurés pour décider vite et juste.</p>
-    </article>
+  <main>
+    <section id="carousel" class="wrap" aria-roledescription="carousel" aria-live="polite">
+      <article class="slide show">
+        <h2>Mon parcours</h2>
+        <p>De la formation au recrutement tech international, j’ai construit une approche centrée sur l’analyse des besoins, l’accompagnement des talents et la structuration des parcours professionnels.</p>
+        <div class="progress" aria-hidden="true"><div class="bar" id="progressBar"></div></div>
+        <p class="hint">Astuce : clic/tap pour avancer • balayez (←/→)</p>
+      </article>
 
-    <article class="slide" data-i="2">
-      <h2>Ma devise</h2>
-      <p>« Chercher. Contacter. Recruter. » — la curiosité du chercheur, l’audace du contact et la rigueur du recruteur. Chaque mission est une enquête, chaque profil une histoire, chaque réussite une collaboration durable.</p>
-    </article>
+      <article class="slide">
+        <h2>Ma vision</h2>
+        <p>TalentBusterZ prolonge cette vision : analyser une offre, relier les attentes à des preuves réelles, puis adapter la lecture d’un parcours sans inventer ni masquer les écarts.</p>
+        <div class="progress" aria-hidden="true"><div class="bar"></div></div>
+        <p class="hint">Astuce : clic/tap pour avancer • balayez (←/→)</p>
+      </article>
 
-    <article class="slide" data-i="3">
-      <h2>Mon projet</h2>
-      <p>Après une expérience riche en recrutement international sur des technologies de pointe, dans des marchés tendus, je souhaite aujourd’hui rejoindre en <span>CDI</span> une entreprise ambitieuse qui valorise la précision, l’impact et l’esprit d’équipe.</p>
-      <p>Ma situation de handicap m’a poussé à m’adapter, à penser autrement et à transformer des fragilités individuelles en forces collectives.</p>
-      <p>Je cherche un nouveau challenge : je suis curieux, j’apprends de chaque expérience et j’ai soif de réussite.</p>
-      <p><strong>Mon objectif :</strong> contribuer concrètement à la croissance d’équipes qui innovent et avancent, avec exigence et sens du résultat.</p>
-    </article>
+      <article class="slide">
+        <h2>Et demain</h2>
+        <p>Contribuer à des projets où recrutement, accompagnement, outils digitaux et pédagogie se rejoignent pour aider les talents et les organisations à mieux se comprendre.</p>
+        <div class="progress" aria-hidden="true"><div class="bar"></div></div>
+        <p class="hint">Astuce : clic/tap pour avancer • balayez (←/→)</p>
+      </article>
+    </section>
 
-    <!-- Indicateurs -->
-    <div class="dots" role="tablist" aria-label="Progression">
-      <span class="dot active" data-to="0" role="tab" aria-selected="true"></span>
-      <span class="dot" data-to="1" role="tab"></span>
-      <span class="dot" data-to="2" role="tab"></span>
-      <span class="dot" data-to="3" role="tab"></span>
+    <div class="cta">
+      <a class="btn" href="talentbusterz.html">Découvrir TalentBusterZ: CV augmenté</a>
+      <a class="btn" href="references.html">Lire mes références</a>
+      <a class="btn" href="contact.html">Me contacter</a>
     </div>
-  </section>
+  </main>
 
-  <section class="cta" aria-label="Actions rapides">
-    <a class="btn" href="cvinteractif.html">CV interactif</a>
-    <a class="btn" href="references.html">Références</a>
-    <a class="btn" href="contact.html">Contact</a>
-  </section>
-</main>
+  <footer>© 2025 Grégory Sauteret</footer>
 
-<footer>© 2025 Grégory Sauteret</footer>
-
-<noscript>
-  <style>.no-js .slide{position:static;opacity:1}</style>
-  <div style="text-align:center;color:#a00;padding:10px">Astuce : activez JavaScript pour la navigation au swipe.</div>
-</noscript>
-
-<script>
-  // activer stylage non-JS → JS
-  document.documentElement.classList.remove('no-js');
-
-  /* ===== Menu hamburger ===== */
-  const ham = document.getElementById('hamburger');
-  const panel = document.getElementById('navPanel');
-  const mask = document.getElementById('navMask');
-
-  function openNav(){
-    panel.classList.add('open');
-    panel.setAttribute('aria-hidden','false');
-    mask.classList.add('show');
-    mask.setAttribute('aria-hidden','false');
-  }
-  function closeNav(){
-    panel.classList.remove('open');
-    panel.setAttribute('aria-hidden','true');
-    mask.classList.remove('show');
-    mask.setAttribute('aria-hidden','true');
-  }
-  ham.addEventListener('click', ()=>{
-    panel.classList.contains('open') ? closeNav() : openNav();
-    // haptique léger
-    try{ ('vibrate' in navigator) && navigator.vibrate(10); }catch(e){}
-  });
-  mask.addEventListener('click', closeNav);
-  // swipe pour fermer le panneau
-  let px0=null;
-  panel.addEventListener('touchstart', e=>{ px0 = e.touches[0].clientX; }, {passive:true});
-  panel.addEventListener('touchend', e=>{
-    if(px0==null) return;
-    const dx = e.changedTouches[0].clientX - px0;
-    if(dx > 50) closeNav();
-    px0=null;
-  }, {passive:true});
-
-  /* ===== Carrousel (swipe, points, clavier, drag souris) ===== */
-  const slides = [...document.querySelectorAll('.slide')];
-  const dots = [...document.querySelectorAll('.dot')];
-  const wrap = document.getElementById('carousel');
-  let i = 0;
-
-  function show(n){
-    i = (n + slides.length) % slides.length;
-    slides.forEach((s,k)=>s.classList.toggle('show', k===i));
-    dots.forEach((d,k)=>{
-      d.classList.toggle('active', k===i);
-      d.setAttribute('aria-selected', k===i ? 'true' : 'false');
-    });
-  }
-  const buzz = ms => { try{ ('vibrate' in navigator) && navigator.vibrate(ms); }catch(e){} };
-
-  // Swipe tactile (mobile)
-  let x0=null, y0=null;
-  wrap.addEventListener('touchstart', e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; }, {passive:true});
-  wrap.addEventListener('touchend', e=>{
-    if(x0==null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    const dy = e.changedTouches[0].clientY - y0;
-    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
-      dx<0 ? (show(i+1), buzz(12)) : (show(i-1), buzz(12));
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let i = 0, t = null;
+    const bars = document.querySelectorAll('.bar');
+    function show(n){
+      i=(n+slides.length)%slides.length;
+      slides.forEach((el,k)=>el.classList.toggle('show',k===i));
     }
-    x0=y0=null;
-  }, {passive:true});
+    function start(ms=6000){
+      bars.forEach(bar=>{
+        bar.style.transition='none';
+        bar.style.width='0%';
+        void bar.offsetWidth;
+        bar.style.transition=`width ${ms}ms linear`;
+        bar.style.width='100%';
+      });
+    }
+    function play(ms=6000){
+      clearTimeout(t);
+      start(ms);
+      t=setTimeout(()=>{ show(i+1); play(); },ms);
+    }
+    document.getElementById('carousel').addEventListener('click',()=>{ show(i+1); play(); });
+    show(0); play(6000);
+  </script>
 
-  // Drag souris (desktop)
-  let mx0=null, dragging=false;
-  wrap.addEventListener('mousedown', e=>{ dragging=true; mx0=e.clientX; });
-  wrap.addEventListener('mouseup', e=>{
-    if(!dragging) return;
-    const dx = e.clientX - mx0;
-    if(Math.abs(dx) > 40){ dx<0 ? (show(i+1), buzz(8)) : (show(i-1), buzz(8)); }
-    dragging=false; mx0=null;
-  });
-  wrap.addEventListener('mouseleave', ()=>{ dragging=false; mx0=null; });
-
-  // Clavier (gauche/droite)
-  document.addEventListener('keydown', e=>{
-    if(e.key==='ArrowRight'){ e.preventDefault(); show(i+1); buzz(10); }
-    if(e.key==='ArrowLeft'){ e.preventDefault(); show(i-1); buzz(10); }
-  });
-
-  // Points cliquables
-  dots.forEach(d=>{
-    d.addEventListener('click', ()=>{ show(+d.dataset.to); buzz(8); });
-    d.addEventListener('touchstart', ()=>buzz(6), {passive:true});
-  });
-
-  // Haptique + fallback visuel sur CTA
-  document.querySelectorAll('.btn').forEach(btn=>{
-    const pulseFallback = ()=>{ btn.classList.add('pulse'); setTimeout(()=>btn.classList.remove('pulse'), 180); };
-    btn.addEventListener('touchstart',()=> ('vibrate' in navigator)?navigator.vibrate(8):pulseFallback(), {passive:true});
-    btn.addEventListener('click',()=> ('vibrate' in navigator)?navigator.vibrate(16):pulseFallback(), {passive:true});
-    btn.addEventListener('mouseenter',()=>{ if('vibrate' in navigator) navigator.vibrate(4); }, {passive:true});
-  });
-
-  show(0);
-</script>
+  <!-- Vibration haptique -->
+  <script>
+    (function(){
+      if(!("vibrate" in navigator)) return;
+      const buttons = document.querySelectorAll(".btn");
+      const buzzHover = () => navigator.vibrate(18);
+      const buzzClick = () => navigator.vibrate(10);
+      buttons.forEach(btn=>{
+        btn.addEventListener("mouseenter",buzzHover,{passive:true});
+        btn.addEventListener("click",buzzClick,{passive:true});
+      });
+    })();
+  </script>
 </body>
 </html>
